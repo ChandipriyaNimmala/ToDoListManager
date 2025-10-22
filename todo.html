@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super To-Do App</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional animation styles -->
+  <link rel="stylesheet" href="todo-style.css" />
+</head>
+<body class="bg-gray-100 text-gray-800 transition-colors duration-500">
+  <div class="max-w-xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-2xl font-bold text-indigo-600">📝 Super To-Do</h1>
+    </div>
+
+    <div class="grid gap-2 mb-4">
+      <input id="taskInput" type="text" placeholder="Task title..." class="px-3 py-2 rounded border focus:outline-none focus:ring w-full" />
+      
+      <select id="priorityInput" class="px-3 py-2 rounded border">
+        <option value="low">🔵 Low</option>
+        <option value="medium">🟠 Medium</option>
+        <option value="high">🔴 High</option>
+      </select>
+      
+      <div class="flex gap-2">
+        <input id="startTime" type="time" class="flex-1 px-3 py-2 rounded border" />
+        <input id="endTime" type="time" class="flex-1 px-3 py-2 rounded border" />
+      </div>
+
+      <button onclick="addTask()" class="bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600 transition">Add Task</button>
+    </div>
+
+    <div class="flex gap-2 mb-4">
+      <button onclick="filterTasks('all')" class="filter-btn bg-gray-200 px-3 py-1 rounded">All</button>
+      <button onclick="filterTasks('done')" class="filter-btn bg-gray-200 px-3 py-1 rounded">Done</button>
+      <button onclick="filterTasks('pending')" class="filter-btn bg-gray-200 px-3 py-1 rounded">Pending</button>
+    </div>
+<div class="flex flex-wrap gap-2 mb-4">
+  <input id="searchInput" type="text" oninput="renderTasks()" placeholder="🔍 Search by title or tag" class="px-3 py-1 rounded border" />
+
+  <select id="sortBy" onchange="renderTasks()" class="px-3 py-1 rounded border">
+    <option value="">Sort by</option>
+    <option value="priority">Priority</option>
+    <option value="dueDate">Due Date</option>
+    <option value="timeLeft">Time Left</option>
+  </select>
+</div>
+
+    <ul id="taskList" class="space-y-3"></ul>
+  </div>
+
+  <script src="todo-app.js"></script>
+</body>
+</html>
